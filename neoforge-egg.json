@@ -1,73 +1,73 @@
 {
-    "_comment": "DO NOT EDIT: FILE GENERATED AUTOMATICALLY BY PANEL",
-    "meta": {
-        "version": "PLCN_v3",
-        "update_url": null
+  "_comment": "DO NOT EDIT: FILE GENERATED AUTOMATICALLY BY PANEL",
+  "meta": {
+    "version": "PLCN_v3",
+    "update_url": "https://raw.githubusercontent.com/theS1LV3R/ptero-egg-neoforge/refs/heads/master/neoforge-egg.json"
+  },
+  "exported_at": "2026-01-01T04:42:55+00:00",
+  "name": "NeoForge (custom)",
+  "author": "me@s1lv3r.codes",
+  "uuid": "0d76f091-5510-4d4e-aeb5-6e2a20ebb5c2",
+  "description": "NeoForge Server. NeoForge is a modding API (Application Programming Interface), which makes it easier to create mods, and also make sure mods are compatible with each other. NeoForge is a fork of Minecraft Forge.",
+  "image": null,
+  "tags": [
+    "minecraft",
+    "neoforge",
+    "forge"
+  ],
+  "features": [
+    "eula",
+    "java_version",
+    "pid_limit",
+    "modrinth_mods"
+  ],
+  "docker_images": {
+    "Java 21": "ghcr.io/ptero-eggs/yolks:java_21",
+    "Java 22": "ghcr.io/ptero-eggs/yolks:java_22"
+  },
+  "file_denylist": [],
+  "startup_commands": {
+    "Default": "java -Xms128M -XX:MaxRAMPercentage=95.0 -Dterminal.jline=false -Dterminal.ansi=true @unix_args.txt"
+  },
+  "config": {
+    "files": "{\"server.properties\":{\"parser\":\"properties\"\"find\":{\"server-ip\":\"0.0.0.0\",\"enable-query\":\"true\",\"server-port\":\"{{server.allocations.default.port}}\",\"query.port\":\"{{server.allocations.default.port}}\"}}}",
+    "startup": "{\"done\":\")! For help, type \"}",
+    "logs": "{}",
+    "stop": "stop"
+  },
+  "scripts": {
+    "installation": {
+      "script": "#!/usr/bin/env bash\nwget https://raw.githubusercontent.com/theS1LV3R/ptero-egg-neoforge/refs/heads/master/install.sh -O /tmp/install.sh && chmod +x /tmp/install.sh && /tmp/install.sh",
+      "container": "ghcr.io/pelican-eggs/installers:debian",
+      "entrypoint": "bash"
+    }
+  },
+  "variables": [
+    {
+      "sort": 1,
+      "name": "Minecraft Version",
+      "description": "Empty (defaults to \"latest\"), 1.X.Y, or 1.X ",
+      "env_variable": "MC_VERSION",
+      "default_value": "latest",
+      "user_viewable": true,
+      "user_editable": true,
+      "rules": [
+        "string",
+        "nullable"
+      ]
     },
-    "exported_at": "2026-01-01T04:42:55+00:00",
-    "name": "NeoForge (custom)",
-    "author": "me@s1lv3r.codes",
-    "uuid": "0d76f091-5510-4d4e-aeb5-6e2a20ebb5c2",
-    "description": null,
-    "image": null,
-    "tags": [
-        "minecraft",
-        "neoforge",
-        "forge"
-    ],
-    "features": [
-        "eula",
-        "java_version",
-        "pid_limit",
-        "modrinth_mods"
-    ],
-    "docker_images": {
-        "Java 21": "ghcr.io/ptero-eggs/yolks:java_21",
-        "Java 22": "ghcr.io/ptero-eggs/yolks:java_22"
-    },
-    "file_denylist": [],
-    "startup_commands": {
-        "Default": "java -Xms128M -XX:MaxRAMPercentage=95.0 -Dterminal.jline=false -Dterminal.ansi=true @unix_args.txt"
-    },
-    "config": {
-        "files": "{\n    \"server.properties\": {\n        \"parser\": \"properties\",\n        \"find\": {\n            \"server-ip\": \"0.0.0.0\",\n            \"enable-query\": \"true\",\n            \"server-port\": \"{{server.allocations.default.port}}\",\n            \"query.port\": \"{{server.allocations.default.port}}\"\n        }\n    }\n}",
-        "startup": "{\n    \"done\": \")! For help, type \"\n}",
-        "logs": "{}",
-        "stop": "stop"
-    },
-    "scripts": {
-        "installation": {
-            "script": "#!/usr/bin/env bash\nwget https://raw.githubusercontent.com/theS1LV3R/ptero-egg-neoforge/refs/heads/master/install.sh -O /tmp/install.sh && chmod +x /tmp/install.sh && /tmp/install.sh",
-            "container": "ghcr.io/pelican-eggs/installers:debian",
-            "entrypoint": "bash"
-        }
-    },
-    "variables": [
-        {
-            "sort": 1,
-            "name": "Minecraft Version",
-            "description": "Empty (defaults to \"latest\"), 1.X.Y, or 1.X ",
-            "env_variable": "MC_VERSION",
-            "default_value": "latest",
-            "user_viewable": true,
-            "user_editable": true,
-            "rules": [
-                "string",
-                "nullable"
-            ]
-        },
-        {
-            "sort": 2,
-            "name": "NeoForge Version",
-            "description": "",
-            "env_variable": "NEOFORGE_VERSION",
-            "default_value": "latest",
-            "user_viewable": true,
-            "user_editable": true,
-            "rules": [
-                "nullable",
-                "string"
-            ]
-        }
-    ]
+    {
+      "sort": 2,
+      "name": "NeoForge Version",
+      "description": "",
+      "env_variable": "NEOFORGE_VERSION",
+      "default_value": "latest",
+      "user_viewable": true,
+      "user_editable": true,
+      "rules": [
+        "nullable",
+        "string"
+      ]
+    }
+  ]
 }
